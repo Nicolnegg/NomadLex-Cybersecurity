@@ -1,6 +1,6 @@
 # 🔐 Projet Cybersécurité — NomadLex
 
-Ce dépôt documente la maquette VirtualBox du projet **NomadLex**, un cabinet d'avocats spécialisé en fusions-acquisitions.  
+Ce dépôt documente le projet **NomadLex**, un cabinet d'avocats spécialisé en fusions-acquisitions.  
 Le projet est centré sur la gestion des accès distants, la protection des données sensibles, et l’analyse des risques liés au nomadisme numérique (BYOD, VPN, messagerie).
 
 ---
@@ -20,11 +20,10 @@ Chaque utilisateur accède uniquement au répertoire Samba correspondant à son 
 
 | Rôle             | Répertoire partagé | Nom d'utilisateur Samba |
 |------------------|--------------------|--------------------------|
-| Avocat sénior    | `/confidentiel`    | `seniorX`                |
-| Collaborateur    | `/limite`          | `collabY`                |
-| Secrétaire       | `/gestion`         | `secretaireZ`            |
-
-ℹ️ Remplace `X`, `Y`, `Z` par ton identifiant personnel fourni par l’administrateur.
+| Avocat sénior    | `/confidentiel`    | `avocat_senior`                |
+| Collaborateur    | `/limite`          | `collaborateur`                |
+| Secrétaire       | `/gestion`         | `secretaire_lili`            |
+| Avocat junior    | `/limite`    | `avocat_junior`                |
 
 ---
 
@@ -86,7 +85,7 @@ Avant d'utiliser cette maquette, vous devez disposer de :
 
 | Règle ANSSI | Mesure appliquée |
 |-------------|------------------|
-| **Règle 31** | Chiffrement local des fichiers (BitLocker / FileVault) |
+| **Règle 31** | Chiffrement local des fichiers  |
 | **Règle 32** | Connexion VPN obligatoire pour accéder aux données |
 | **Règle 13** | Authentification forte (mot de passe complexe + OTP simulé) |
 | **Règle 24** | Sécurisation de la messagerie (TLS, redirection bloquée, simulation phishing) |
