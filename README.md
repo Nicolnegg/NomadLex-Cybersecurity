@@ -44,6 +44,7 @@ Pour accéder aux dossiers sécurisés, chaque poste se connecte via un **fichie
 
 ```bash
 sudo openvpn --config <nom_du_fichier>.ovpn
+```
 
 ## 📄 Détails d’utilisation des VPN et du serveur de fichiers
 
@@ -69,4 +70,24 @@ Une fois connecté via VPN, chaque poste utilisateur accède à un répertoire p
 #### 🔧 Commande type :
 ```bash
 smbclient //IP_DU_SERVEUR/<répertoire> -U <utilisateur>
+```
+## ✅ Prérequis
+
+Avant d'utiliser cette maquette, vous devez disposer de :
+
+- VirtualBox installé (version ≥ 7.x)
+- `openvpn` installé sur chaque poste client
+- Accès aux fichiers `.ova` pour chaque machine virtuelle
+- Accès aux fichiers `.ovpn` fournis par l’administrateur
+- Adresse IP du serveur VPN (`NomandlexServeur`)
+- Identifiants Samba valides
+
+## 🔐 Mesures de sécurité implémentées (référentiel ANSSI)
+
+| Règle ANSSI | Mesure appliquée |
+|-------------|------------------|
+| **Règle 31** | Chiffrement local des fichiers (BitLocker / FileVault) |
+| **Règle 32** | Connexion VPN obligatoire pour accéder aux données |
+| **Règle 13** | Authentification forte (mot de passe complexe + OTP simulé) |
+| **Règle 24** | Sécurisation de la messagerie (TLS, redirection bloquée, simulation phishing) |
 
