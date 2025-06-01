@@ -91,3 +91,32 @@ Avant d'utiliser cette maquette, vous devez disposer de :
 | **Règle 13** | Authentification forte (mot de passe complexe + OTP simulé) |
 | **Règle 24** | Sécurisation de la messagerie (TLS, redirection bloquée, simulation phishing) |
 
+---
+
+## 📦 Maquette – Téléchargement des machines
+
+outes les machines virtuelles utilisées dans le projet sont regroupées dans un dossier OneDrive partagé, accessible ici :
+
+🔗 **Lien de téléchargement :**  
+[📥 Télécharger toutes les machines – OneDrive](https://lustd-my.sharepoint.com/:f:/g/personal/eliana_ibrahim_st_ul_edu_lb/Ekkhd6C9RSJJo9N4FuyEh40BCE5ynZ0M8xsynLIEtsRLAg?e=xUUwiV)
+
+L’archive contient les fichiers suivants :
+
+- `NomandlexServeur.ova`
+- `AvocatSeniorr.ova`
+- `Avocat_junior.ova`
+- `secretaire.ova`
+- `ITUuser.ova`
+- `Android.ova`
+
+---
+
+### ⚙️ Configuration importante
+
+✅ **Tous les logiciels nécessaires sont déjà installés** sur chaque machine virtuelle (OpenVPN, client Samba, Wazuh, etc.).
+
+ **Toujours démarrer les machines suivantes en premier :**
+- `NomandlexServeur` : le serveur principal (fichiers, VPN, Wazuh)
+- `ITUuser` : le poste du prestataire IT (assure supervision et accès distant)
+
+Ces deux machines doivent **rester allumées pendant toute la durée de la simulation.**
