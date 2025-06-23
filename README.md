@@ -20,9 +20,9 @@ Chaque utilisateur accède uniquement au répertoire Samba correspondant à son 
 
 | Rôle             | Répertoire partagé | Nom d'utilisateur Samba |
 |------------------|--------------------|--------------------------|
-| Avocat sénior    | `/confidentiel`    | `avocat_senior`                |
+| Avocat sénior    | `/confidentiel` `/gestion`    `/limitees`   | `avocat_senior`                |
 | Collaborateur    | `/limitees`          | `collaborateur`                |
-| Secrétaire       | `/gestion`         | `secretaire_lili`            |
+| Secrétaire       | `/gestion`    `/limitees`        | `secretaire_lili`            |
 | Avocat junior    | `/limitees`    | `avocat_junior`                |
 
 ---
@@ -39,7 +39,7 @@ Chaque utilisateur accède uniquement au répertoire Samba correspondant à son 
 
 ### 🌐 Table des IP des machines virtuelles
 
-| Machine               | Rôle                                 | IP LAN (interne)   | IP Wi-Fi (publique locale) | IP VPN (OpenVPN)  |
+| Machine               | Rôle                                 | IP LAN (interne) enp0s3  | IP Wi-Fi (publique locale) enp0s8 | IP VPN (OpenVPN) tun0 |
 |-----------------------|--------------------------------------|---------------------|-----------------------------|-------------------|
 | `NomandlexServeur`    | Serveur Samba / VPN / Mail / Wazuh   | `192.168.10.1`       | `192.168.20.1`              | `10.8.0.1`        |
 | `AvocatSeniorr`       | BYOD avocat sénior                   | `192.168.10.11`      | `192.168.20.11`             | `10.8.0.11`       |
@@ -104,8 +104,8 @@ Chaque utilisateur dispose d’un fichier de configuration OPEMVPN `.ovpn` perso
 
 | Utilisateur      | Fichier VPN              |
 |------------------|--------------------------|
-| Avocat sénior    | avocat_senior.ovpn / collaborateur.ovpn       |
-| Avocat junior    | avocat_junior.ovpn       |
+| Avocat sénior   | avocat_senior.ovpn      |
+| Avocat junior , ITUuser, Collaborateur    | avocat_junior.ovpn       |
 | Secrétaire       | secretaire_lili.ovpn     |
 
 ### 🔧 Commande générique :
@@ -120,10 +120,34 @@ sudo openvpn --config <nom_du_fichier>.ovpn
 
 Une fois connecté via VPN, chaque poste utilisateur accède à un répertoire partagé spécifique, selon le niveau de confidentialité autorisé.
 
+1. **Activez d'abord le VPN** avec la commande suivante :
+   ```bash
+   sudo openvpn --config <fichier_utilisateur>.ovpn
+   ```
 #### 🔧 Commande type :
 ```bash
-smbclient //IP_DU_SERVEUR/<répertoire> -U <utilisateur>
+smbclient //IP_DU_TUNNEl_OU_SERVEUR/<répertoire> -U <utilisateur>
 ```
+### 📧 Utilisation de Thunderbird pour la messagerie interne
+
+Thunderbird est déjà installé et configuré sur chaque poste. Pour envoyer ou recevoir un e-mail via le serveur **NomadLex** :
+
+1. **Activez d'abord le VPN** avec la commande suivante, si vous etes dans le reseau publique  :
+   ```bash
+   sudo openvpn --config <fichier_utilisateur>.ovpn
+   ```
+2. Ouvrez Thunderbird (déjà préconfiguré sur chaque machine).
+
+Envoyez un message à un utilisateur interne parmi les adresses suivantes :
+
+- `nomadlex@nomadlex.local`
+- `avocat_senior@nomadlex.local`
+- `avocat_junior@nomadlex.local`
+- `collaborateur@nomadlex.local`
+- `secretaire_lili@nomadlex.local`
+
+L'envoi et la réception fonctionnent uniquement si le VPN est actif et que le serveur `NomandlexServeur` est en ligne.
+
 ## ✅ Prérequis
 
 Avant d'utiliser cette maquette, vous devez disposer de :
@@ -145,6 +169,7 @@ Avant d'utiliser cette maquette, vous devez disposer de :
 | **Règle 24** | Sécurisation de la messagerie (TLS, redirection bloquée, simulation phishing) |
 
 ---
+
 
 ## 📦 Maquette – Téléchargement des machines
 
